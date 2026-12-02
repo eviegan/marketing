@@ -50,10 +50,10 @@
             <!-- Market Selector & Actions -->
             <div class="flex items-center gap-3">
                 <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800 shadow-inner">
-                    <button onclick="changeMarket('MX')" id="tab-MX" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white shadow-xs">
+                    <button onclick="changeMarket('MX')" id="tab-MX" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-400 hover:text-white">
                         Mexico (MX)
                     </button>
-                    <button onclick="changeMarket('BR')" id="tab-BR" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-400 hover:text-white">
+                    <button onclick="changeMarket('BR')" id="tab-BR" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white shadow-xs">
                         Brazil (BR)
                     </button>
                 </div>
@@ -71,7 +71,7 @@
         <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-6 text-white border border-slate-800 shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
                 <span class="text-pink-500 text-xs font-bold uppercase tracking-widest bg-pink-500/10 px-2.5 py-1 rounded-md border border-pink-500/20">Full Calendar Month-to-Month Audit</span>
-                <h2 id="market-title" class="text-2xl font-bold mt-2 text-white">Mexico (MX) Performance Matrix</h2>
+                <h2 id="market-title" class="text-2xl font-bold mt-2 text-white">Brazil (BR) Performance Matrix</h2>
             </div>
             <div class="text-left md:text-right">
                 <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Active Evaluation Window</p>
@@ -179,7 +179,7 @@
     </main>
 
     <script>
-        // Data populated directly from latest MX_4.csv and BR_2.csv files (Jan 2026 - Nov 2026)
+        // MX data preserved unchanged; BR data updated from (RC) MONTHLY REPORT 2026 (NEW) - BRL 2026 (ORI).csv
         const regionalStore = {
             MX: [
                 { period: "Nov 2026", arpu: "$ 313.80", spending: "$ 1,278.24", crr: "22.99%", users: "226", cvr: "15.04%", deposit_count: "1,905", avg_unique_deposit_count: "64", deposit: "$ 360,742.67", promo: "$ 35,058.81", turnover: "$ 2,301,383.29", total1: "$ 110,126.60" },
@@ -195,7 +195,7 @@
                 { period: "Jan 2026", arpu: "$ 149.16", spending: "$ 1,794.15", crr: "41.32%", users: "181", cvr: "20.08%", deposit_count: "2,141", avg_unique_deposit_count: "69", deposit: "$ 356,660.02", promo: "$ 26,966.85", turnover: "$ 2,454,365.88", total1: "$ 64,091.98" }
             ],
             BR: [
-                { period: "Nov 2026", arpu: "$ 759.25", spending: "$ 4,239.50", crr: "43.48%", users: "140", cvr: "32.76%", deposit_count: "5,648", avg_unique_deposit_count: "188", deposit: "$ 633,324.52", promo: "$ 34,540.86", turnover: "$ 4,902,729.25", total1: "$ 118,070.71" },
+                { period: "Nov 2026", arpu: "$ 294.96", spending: "$ 4,239.50", crr: "43.48%", users: "140", cvr: "32.76%", deposit_count: "4,968", avg_unique_deposit_count: "166", deposit: "$ 633,324.52", promo: "$ 34,540.86", turnover: "$ 5,156,266.25", total1: "$ 53,070.71" },
                 { period: "Oct 2026", arpu: "$ 1,445.31", spending: "$ 4,950.71", crr: "39.96%", users: "197", cvr: "21.22%", deposit_count: "6,153", avg_unique_deposit_count: "198", deposit: "$ 1,002,078.77", promo: "$ 44,726.53", turnover: "$ 5,608,209.17", total1: "$ 337,664.38" },
                 { period: "Sep 2026", arpu: "$ 1,559.16", spending: "$ 6,676.10", crr: "36.99%", users: "135", cvr: "19.08%", deposit_count: "5,591", avg_unique_deposit_count: "186", deposit: "$ 932,713.57", promo: "$ 35,027.25", turnover: "$ 4,720,458.30", total1: "$ 248,916.02" },
                 { period: "Aug 2026", arpu: "$ 410.56", spending: "$ 6,943.74", crr: "64.32%", users: "137", cvr: "11.25%", deposit_count: "4,556", avg_unique_deposit_count: "147", deposit: "$ 1,000,591.42", promo: "$ 35,089.69", turnover: "$ 5,073,245.04", total1: "$ 93,223.71" },
@@ -209,7 +209,7 @@
             ]
         };
 
-        let currentActiveMarket = 'MX';
+        let currentActiveMarket = 'BR';
         let chartVolumeInstance = null;
         let chartRatioInstance = null;
 
