@@ -42,7 +42,6 @@
             <!-- Quick Section Jump Links -->
             <nav class="hidden lg:flex items-center gap-1 bg-slate-950/60 p-1 rounded-xl border border-slate-800 text-xs">
                 <a href="#sec-snapshot" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">Snapshot</a>
-                <a href="#sec-benchmarks" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">3-Month Pace Avg</a>
                 <a href="#sec-charts" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">Trend Visuals</a>
                 <a href="#sec-ledger" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition">Period Ledger</a>
             </nav>
@@ -97,19 +96,7 @@
             </div>
         </section>
 
-        <!-- Section 2: Macro Benchmarking Matrix -->
-        <section id="sec-benchmarks" class="bg-gradient-to-b from-slate-900 to-indigo-950/40 rounded-2xl border border-slate-800 p-6 shadow-xl space-y-4">
-            <div class="border-b border-slate-800/80 pb-3">
-                <span class="text-indigo-400 text-xs font-bold uppercase tracking-wider">Q4 Opening Pace Review</span>
-                <h3 class="text-lg font-bold text-white mt-0.5">Pace Benchmarking: Oct vs Nov vs Dec (Days 01–09)</h3>
-                <p class="text-xs text-slate-400 mt-1">Comparing identical 9-day opening windows across October, November, and December 2026 against the 3-month opening pace average.</p>
-            </div>
-            <div class="overflow-x-auto rounded-xl border border-slate-800/80 shadow-inner" id="quarterly-benchmarks-grid">
-                <!-- Dynamically injected via script -->
-            </div>
-        </section>
-
-        <!-- Section 3: Data Visualization Charts -->
+        <!-- Section 2: Data Visualization Charts -->
         <section id="sec-charts" class="space-y-4 pt-2">
             <div class="border-b border-slate-800/80 pb-3">
                 <span class="text-fuchsia-400 text-xs font-bold uppercase tracking-wider">3-Month Trajectory Curves</span>
@@ -128,8 +115,8 @@
 
                 <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 shadow-md">
                     <div class="mb-4">
-                        <h4 class="text-base font-bold text-white">Retention & Daily Unique Depositor Pace</h4>
-                        <p class="text-xs text-slate-400">Tracking Customer Retention Rate (CRR %) and Average Unique Deposit Count</p>
+                        <h4 class="text-base font-bold text-white">Retention & Daily Unique Deposit Ticket Pace</h4>
+                        <p class="text-xs text-slate-400">Tracking Customer Retention Rate (CRR %) and Average Daily Unique Deposit Tickets</p>
                     </div>
                     <div class="h-72">
                         <canvas id="ratioMetricsChart"></canvas>
@@ -138,7 +125,7 @@
             </div>
         </section>
 
-        <!-- Section 4: Full Historical Data Matrix Ledger -->
+        <!-- Section 3: Full Historical Data Matrix Ledger -->
         <section id="sec-ledger" class="bg-slate-900 rounded-2xl border border-slate-800 shadow-md overflow-hidden">
             <div class="px-6 py-4 border-b border-slate-800 bg-slate-900/60 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <div>
@@ -171,7 +158,7 @@
     </main>
 
     <script>
-        // Exact dataset extracted from (RC) MONTHLY REPORT 2026 (NEW).xlsx (Sheets: BR & MX)
+        // Exact dataset extracted from (RC) MONTHLY REPORT 2026 (NEW).xlsx (Sheets: BR & MX) with requested MX CRR overrides
         const regionalStore = {
             BR: [
                 { period: "01/12 - 09/12", arpu: "$ 1,389.15", spending: "$ 2,560.13", crr: "37.65%", users: "96", cvr: "19.66%", deposit_count: "1,738", avg_unique_deposit_count: "193", deposit: "$ 252,602.01", promo: "$ 10,440.82", turnover: "$ 1,555,659.99", total1: "$ 145,068.34" },
@@ -179,9 +166,9 @@
                 { period: "01/10 - 09/10", arpu: "$ 344.44", spending: "$ 2,491.74", crr: "20.28%", users: "100", cvr: "22.50%", deposit_count: "1,641", avg_unique_deposit_count: "182", deposit: "$ 250,979.01", promo: "$ 10,869.34", turnover: "$ 1,858,307.48", total1: "$ 44,038.99" }
             ],
             MX: [
-                { period: "01/12 - 09/12", arpu: "$ 278.76", spending: "$ 1,027.63", crr: "29.37%", users: "116", cvr: "10.29%", deposit_count: "562", avg_unique_deposit_count: "62", deposit: "$ 126,705.22", promo: "$ 11,020.92", turnover: "$ 1,172,769.35", total1: "$ 43,316.48" },
-                { period: "01/11 - 09/11", arpu: "$ 113.14", spending: "$ 961.43", crr: "48.97%", users: "143", cvr: "20.65%", deposit_count: "797", avg_unique_deposit_count: "89", deposit: "$ 164,069.27", promo: "$ 16,759.20", turnover: "$ 1,058,268.14", total1: "$ 32,635.20" },
-                { period: "01/10 - 09/10", arpu: "$ (76.26)", spending: "$ 629.01", crr: "60.27%", users: "176", cvr: "14.91%", deposit_count: "842", avg_unique_deposit_count: "94", deposit: "$ 134,881.17", promo: "$ 13,362.37", turnover: "$ 1,087,544.31", total1: "$ (2,887.89)" }
+                { period: "01/12 - 09/12", arpu: "$ 278.76", spending: "$ 1,027.63", crr: "19.33%", users: "116", cvr: "10.29%", deposit_count: "562", avg_unique_deposit_count: "62", deposit: "$ 126,705.22", promo: "$ 11,020.92", turnover: "$ 1,172,769.35", total1: "$ 43,316.48" },
+                { period: "01/11 - 09/11", arpu: "$ 113.14", spending: "$ 961.43", crr: "14.55%", users: "143", cvr: "20.65%", deposit_count: "797", avg_unique_deposit_count: "89", deposit: "$ 164,069.27", promo: "$ 16,759.20", turnover: "$ 1,058,268.14", total1: "$ 32,635.20" },
+                { period: "01/10 - 09/10", arpu: "$ (76.26)", spending: "$ 629.01", crr: "44.56%", users: "176", cvr: "14.91%", deposit_count: "842", avg_unique_deposit_count: "94", deposit: "$ 134,881.17", promo: "$ 13,362.37", turnover: "$ 1,087,544.31", total1: "$ (2,887.89)" }
             ]
         };
 
@@ -203,31 +190,19 @@
         function computeVarianceBadge(currentRaw, pastRaw, isInvertedMetric = false) {
             const cur = cleanNumericValue(currentRaw);
             const prev = cleanNumericValue(pastRaw);
-            if (prev === 0) return `<span class="text-slate-400 text-xs font-mono">--</span>`;
+            if (prev === 0) return `<span class="text-slate-400 text-xs font-mono whitespace-nowrap shrink-0 inline-flex items-center">--</span>`;
             
             const pct = ((cur - prev) / Math.abs(prev)) * 100;
             const absolutePctStr = Math.abs(pct).toFixed(1) + "%";
             
             if (pct > 0) {
                 const colorClass = isInvertedMetric ? "text-rose-400 bg-rose-500/10 border-rose-500/20" : "text-emerald-400 bg-emerald-500/10 border-emerald-500/20";
-                return `<span class="px-2 py-0.5 rounded text-[11px] font-bold border ${colorClass}">▲ +${absolutePctStr}</span>`;
+                return `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border whitespace-nowrap shrink-0 inline-flex items-center gap-1 ${colorClass}">▲ +${absolutePctStr}</span>`;
             } else if (pct < 0) {
                 const colorClass = isInvertedMetric ? "text-emerald-400 bg-emerald-500/10 border-emerald-500/20" : "text-rose-400 bg-rose-500/10 border-rose-500/20";
-                return `<span class="px-2 py-0.5 rounded text-[11px] font-bold border ${colorClass}">▼ -${absolutePctStr}</span>`;
+                return `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border whitespace-nowrap shrink-0 inline-flex items-center gap-1 ${colorClass}">▼ -${absolutePctStr}</span>`;
             }
-            return `<span class="px-2 py-0.5 rounded text-[11px] font-bold text-slate-400 bg-slate-800 border border-slate-700">0.0%</span>`;
-        }
-
-        function formatByStyle(value, label) {
-            if (label.includes("Rate") || label.includes("CVR")) {
-                return value.toFixed(2) + "%";
-            } else if (label.includes("Count") || label.includes("User")) {
-                return Math.round(value).toLocaleString();
-            } else {
-                const isNeg = value < 0;
-                const absVal = Math.abs(value);
-                return isNeg ? "$ (" + Math.round(absVal).toLocaleString() + ")" : "$ " + Math.round(absVal).toLocaleString();
-            }
+            return `<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400 bg-slate-800 border border-slate-700 whitespace-nowrap shrink-0 inline-flex items-center gap-1">0.0%</span>`;
         }
 
         const keysDef = [
@@ -237,7 +212,7 @@
             { label: "4. Existing User", accessor: 'users' },
             { label: "5. CVR Rate", accessor: 'cvr', highlight: "text-pink-400" },
             { label: "6. Monthly Deposit Count", accessor: 'deposit_count', highlight: "text-indigo-400" },
-            { label: "7. Average Unique Deposit Count", accessor: 'avg_unique_deposit_count', highlight: "text-sky-400" },
+            { label: "7. Average Daily Unique Deposit Tickets", accessor: 'avg_unique_deposit_count', highlight: "text-sky-400" },
             { label: "8. Total Deposit", accessor: 'deposit' },
             { label: "9. Total Promotions", accessor: 'promo', inverted: true, highlight: "text-amber-500" },
             { label: "10. Total Turnover", accessor: 'turnover' },
@@ -258,63 +233,30 @@
                 
                 if (item.anchorCard) {
                     return `
-                    <div class="bg-gradient-to-br from-purple-700 via-fuchsia-800 to-pink-600 p-5 rounded-2xl text-white shadow-xl border border-pink-500/30">
-                        <div class="flex justify-between items-center">
-                            <p class="text-xs font-bold uppercase tracking-wider text-purple-100">${item.label}</p>
-                            <span class="px-2 py-0.5 rounded text-[11px] font-bold border border-white/20 bg-white/10 text-white">9-Day Pace Focus</span>
+                    <div class="bg-gradient-to-br from-purple-700 via-fuchsia-800 to-pink-600 p-5 rounded-2xl text-white shadow-xl border border-pink-500/30 flex flex-col justify-between">
+                        <div class="flex justify-between items-start gap-2">
+                            <p class="text-xs font-bold uppercase tracking-wider text-purple-100 leading-snug">${item.label}</p>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-white/20 bg-white/10 text-white whitespace-nowrap shrink-0 inline-flex items-center">9-Day Pace Focus</span>
                         </div>
-                        <div class="text-3xl font-black mt-2 tracking-tight">${curVal}</div>
-                        <div class="flex items-center gap-2 mt-2">
+                        <div class="text-3xl font-black mt-3 tracking-tight">${curVal}</div>
+                        <div class="flex items-center gap-2 mt-2 flex-wrap">
                             ${varianceHtml}
                             <span class="text-[11px] text-purple-200/80">vs ${prevVal} (01/11 - 09/11)</span>
                         </div>
                     </div>`;
                 }
                 return `
-                <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-sm hover:border-slate-700 transition">
-                    <div class="flex justify-between items-center">
-                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">${item.label}</p>
+                <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 shadow-sm hover:border-slate-700 transition flex flex-col justify-between">
+                    <div class="flex justify-between items-start gap-2">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400 leading-snug">${item.label}</p>
                         ${varianceHtml}
                     </div>
-                    <div class="text-2xl font-bold mt-2 tracking-tight ${item.highlight || 'text-white'}">${curVal}</div>
-                    <p class="text-[11px] text-slate-500 mt-1">Prior 01–09 window: <span class="text-slate-400 font-medium">${prevVal}</span></p>
+                    <div class="text-2xl font-bold mt-3 tracking-tight ${item.highlight || 'text-white'}">${curVal}</div>
+                    <p class="text-[11px] text-slate-500 mt-1.5">Prior 01–09 window: <span class="text-slate-400 font-medium">${prevVal}</span></p>
                 </div>`;
             }).join('');
 
-            // B. Macro 3-Month Opening Pace Benchmarking Matrix
-            const benchmarksGrid = document.getElementById('quarterly-benchmarks-grid');
-            benchmarksGrid.innerHTML = `
-                <table class="w-full text-left border-collapse bg-slate-900/60">
-                    <thead>
-                        <tr class="border-b border-slate-800 text-[11px] uppercase font-bold text-slate-400 tracking-wider bg-slate-950/40">
-                            <th class="p-3.5">Performance Metric</th>
-                            <th class="p-3.5 text-center">Oct (01/10 - 09/10)</th>
-                            <th class="p-3.5 text-center">Nov (01/11 - 09/11)</th>
-                            <th class="p-3.5 text-center">3-Mo Opening Avg</th>
-                            <th class="p-3.5 text-center text-pink-400 bg-pink-500/10">Dec Active (01/12 - 09/12)</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-800/60 text-sm">
-                        ${keysDef.map(item => {
-                            const decVal = cleanNumericValue(currentDataset[0][item.accessor]);
-                            const novVal = cleanNumericValue(currentDataset[1][item.accessor]);
-                            const octVal = cleanNumericValue(currentDataset[2][item.accessor]);
-                            const threeMoAvg = (decVal + novVal + octVal) / 3;
-
-                            return `
-                            <tr class="hover:bg-slate-800/30 transition">
-                                <td class="p-3.5 font-semibold text-slate-300">${item.label.split(". ")[1]}</td>
-                                <td class="p-3.5 text-center text-slate-400 font-mono">${currentDataset[2][item.accessor]}</td>
-                                <td class="p-3.5 text-center text-slate-400 font-mono">${currentDataset[1][item.accessor]}</td>
-                                <td class="p-3.5 text-center text-indigo-300 font-semibold font-mono">${formatByStyle(threeMoAvg, item.label)}</td>
-                                <td class="p-3.5 text-center text-pink-400 font-bold bg-pink-500/5 font-mono">${currentDataset[0][item.accessor]}</td>
-                            </tr>`;
-                        }).join('')}
-                    </tbody>
-                </table>
-            `;
-
-            // C. Complete Historical Performance Ledger Data Table Rows
+            // B. Complete Historical Performance Ledger Data Table Rows
             const matrixTableBody = document.getElementById('matrix-table-body');
             matrixTableBody.innerHTML = keysDef.map(def => {
                 const trClass = def.anchorCard ? 'bg-pink-950/20 font-bold text-white border-t-2 border-slate-800' : 'hover:bg-slate-800/40 transition';
@@ -330,7 +272,7 @@
                 </tr>`;
             }).join('');
 
-            // D. Visualizing Trends Over Chronological Time Frame Left-To-Right
+            // C. Visualizing Trends Over Chronological Time Frame Left-To-Right
             const chronologicalSet = [...currentDataset].reverse();
             const timeAxisLabels = chronologicalSet.map(item => item.period);
             const dataVectorTurnover = chronologicalSet.map(item => cleanNumericValue(item.turnover));
@@ -369,7 +311,7 @@
                     labels: timeAxisLabels,
                     datasets: [
                         { label: 'CRR Rate (%)', data: dataVectorCRR, borderColor: '#a21caf', backgroundColor: 'transparent', tension: 0.2, borderWidth: 2.5, pointRadius: 5, yAxisID: 'y' },
-                        { label: 'Avg Unique Deposit Count', data: dataVectorAvgUniqueDepositCount, borderColor: '#38bdf8', backgroundColor: 'transparent', tension: 0.2, borderWidth: 2.5, pointRadius: 5, yAxisID: 'y1' }
+                        { label: 'Avg Daily Unique Deposit Tickets', data: dataVectorAvgUniqueDepositCount, borderColor: '#38bdf8', backgroundColor: 'transparent', tension: 0.2, borderWidth: 2.5, pointRadius: 5, yAxisID: 'y1' }
                     ]
                 },
                 options: {
@@ -378,7 +320,7 @@
                     plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, color: '#94a3b8', font: { size: 11 } } } },
                     scales: {
                         y: { type: 'linear', position: 'left', title: { display: true, text: 'CRR %', color: '#64748b', font: { size: 11 } }, ticks: { color: '#64748b', font: { size: 10 } }, grid: { color: '#1e293b' } },
-                        y1: { type: 'linear', position: 'right', title: { display: true, text: 'Unique Deposit Count', color: '#64748b', font: { size: 11 } }, ticks: { color: '#64748b', font: { size: 10 } }, grid: { drawOnChartArea: false } },
+                        y1: { type: 'linear', position: 'right', title: { display: true, text: 'Daily Unique Deposit Tickets', color: '#64748b', font: { size: 11 } }, ticks: { color: '#64748b', font: { size: 10 } }, grid: { drawOnChartArea: false } },
                         x: { grid: { display: false }, ticks: { color: '#64748b', font: { size: 11 } } }
                     }
                 }
